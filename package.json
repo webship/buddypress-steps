@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/buddypress-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for communities on WordPress with BuddyPress, a plugin for webship-js (Playwright and Cucumber): the member directory and a member's profile, the profile fields and who may see them, friends and their requests, the activity stream (updates, comments, favorites), groups (public, private and hidden: join, leave, a membership request, create, manage, delete), private messages, notifications, the account settings, the registration form, the community's administration screens and its notification e-mails. It brings @webship-js/wordpress-steps along for the login and the administration area.",
   "main": "tests/step-definitions/buddypress-defaults.js",
   "files": [

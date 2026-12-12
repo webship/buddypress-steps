@@ -544,6 +544,10 @@ directory that answers "not found" until the rewrite rules are written again, a 
 the search term that stays for the other tabs of a directory, a conversation deleted for one side only, and the build's
 message read again when a cleanup went back to the conversation a scenario ended on.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

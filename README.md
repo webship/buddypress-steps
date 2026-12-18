@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/buddypress-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/buddypress-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/buddypress-steps) · [GitHub](https://github.com/webship/buddypress-steps) · [Issues](https://github.com/webship/buddypress-steps/issues) · [Releases](https://github.com/webship/buddypress-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/buddypress-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing communities on WordPress with BuddyPress, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js.
@@ -243,13 +247,17 @@ blocks of the community, languages other than English (the steps read the site's
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/buddypress-steps
+npm install --save-dev webship-js @webship-js/buddypress-steps
 ```
 
 npm installs `@webship-js/wordpress-steps` with it. List only this pack's step files in `cucumber.js`: it loads the
 WordPress pack's itself. A project that also lists the WordPress pack's glob is fine while npm installed one copy of it
 (Node loads a file once); a second, nested copy (the project pins another release line of it) registers every WordPress
 step twice, so drop that glob then.
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-buddypress`](https://webship.co/docs/webship-workspace/1.0.x/plugins/buddypress) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-buddypress#install).
 
 ## What is included
 
@@ -297,6 +305,20 @@ screen`).
   and nothing older than the scenario, is touched, so a real site's activity stays as it is.
 - **Failures say what was found.** `The groups list shows no "Webship Club" with "Public Group / 9 members". It shows
   "Webship Club (Public Group / 3 members)", "Design Circle (Private Group / 2 members)".` with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of BuddyPress (the build makes them with its own tools).
+
+| User | Role in BuddyPress | What they can do |
+| --- | --- | --- |
+| `admin` | administrator | The site and the community settings |
+| `organizer` | subscriber; group Administrator (Organizer in some templates) | Runs groups: settings, members, invitations |
+| `moderator` | subscriber; group Moderator | Edits and removes group posts |
+| `member` | subscriber | Friends, groups, messages, activity |
+| `newcomer` | subscriber (no groups, no friends) | A fresh member, empty-state cases |
+
+Roles as BuddyPress documents them: https://codex.buddypress.org/administrator-guide/groups/
 
 ## Accounts
 
